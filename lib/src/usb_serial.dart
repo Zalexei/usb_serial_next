@@ -40,8 +40,9 @@ class UsbSerial {
 
   final UsbSerialHostApi _host;
   final Map<int, UsbSerialPort> _ports = {};
-  late final _events =
-      StreamController<UsbDeviceEvent>.broadcast(onListen: _listenToPlatform);
+  late final _events = StreamController<UsbDeviceEvent>.broadcast(
+    onListen: _listenToPlatform,
+  );
   Future<void>? _ready;
 
   // The platform's calls are handled from the first use on, not from
@@ -112,13 +113,17 @@ class UsbSerial {
   }) async {
     config.validate();
     if (portIndex < 0) {
-      throw SerialException(SerialError.invalidArgument,
-          'Port index must not be negative, got $portIndex');
+      throw SerialException(
+        SerialError.invalidArgument,
+        'Port index must not be negative, got $portIndex',
+      );
     }
     if (requestPermission && !await hasPermission(device)) {
       if (!await this.requestPermission(device)) {
         throw SerialException(
-            SerialError.permissionDenied, 'No access to ${device.deviceName}');
+          SerialError.permissionDenied,
+          'No access to ${device.deviceName}',
+        );
       }
     }
     final request = NativeOpenRequest(
@@ -139,8 +144,10 @@ class UsbSerial {
   /// code (a hot restart keeps the native side running).
   Future<T> _call<T>(Future<T> Function() call) async {
     if (!isSupported) {
-      throw const SerialException(SerialError.unsupportedOperation,
-          'usb_serial_next works on Android only');
+      throw const SerialException(
+        SerialError.unsupportedOperation,
+        'usb_serial_next works on Android only',
+      );
     }
     _listenToPlatform();
     try {
@@ -185,7 +192,12 @@ class UsbSerial {
 /// A port of a USB serial device. Get one from [UsbSerial.open].
 class UsbSerialPort implements SerialPort {
   UsbSerialPort._(
-      this._owner, this._id, this.device, this.portIndex, this._config);
+    this._owner,
+    this._id,
+    this.device,
+    this.portIndex,
+    this._config,
+  );
 
   final UsbSerial _owner;
   final int _id;
@@ -217,19 +229,28 @@ class UsbSerialPort implements SerialPort {
   /// Sends [data]. Fails with [SerialError.timeout] if it takes longer than
   /// [timeout]; the default is twice the time the bytes need on the wire
   /// plus a second. [Duration.zero] waits forever, which can hang on a
-  /// device that holds the port with flow control.
+  /// device that holds the port with flow control. A positive [timeout]
+  /// shorter than a millisecond counts as one millisecond; a negative one
+  /// fails with [SerialError.invalidArgument].
   @override
   Future<void> write(List<int> data, {Duration? timeout}) async {
     _checkOpen();
+    if (timeout != null && timeout.isNegative) {
+      throw SerialException(
+        SerialError.invalidArgument,
+        'Write timeout must not be negative, got $timeout',
+      );
+    }
     if (data.isEmpty) return;
     final bytes = data is Uint8List ? data : Uint8List.fromList(data);
     final wire = Duration(
-        microseconds:
-            (bytes.length * _config.bitsPerByte * 1e6 / _config.baudRate)
-                .ceil());
+      microseconds:
+          (bytes.length * _config.bitsPerByte * 1e6 / _config.baudRate).ceil(),
+    );
     final limit = timeout ?? wire * 2 + const Duration(seconds: 1);
-    await _owner
-        ._call(() => _owner._host.write(_id, bytes, limit.inMilliseconds));
+    // Round up: the platform takes whole milliseconds and 0 means forever.
+    final limitMs = (limit.inMicroseconds + 999) ~/ 1000;
+    await _owner._call(() => _owner._host.write(_id, bytes, limitMs));
   }
 
   /// Changes the line settings of the open port.
@@ -237,7 +258,8 @@ class UsbSerialPort implements SerialPort {
     config.validate();
     _checkOpen();
     await _owner._call(
-        () => _owner._host.setConfig(_id, UsbSerial._toNativeConfig(config)));
+      () => _owner._host.setConfig(_id, UsbSerial._toNativeConfig(config)),
+    );
     _config = config;
   }
 
@@ -311,8 +333,14 @@ class UsbSerialPort implements SerialPort {
 /// that line.
 @immutable
 class ControlLines {
-  const ControlLines(
-      {this.rts, this.cts, this.dtr, this.dsr, this.cd, this.ri});
+  const ControlLines({
+    this.rts,
+    this.cts,
+    this.dtr,
+    this.dsr,
+    this.cd,
+    this.ri,
+  });
 
   /// Request to send (output).
   final bool? rts;
@@ -348,9 +376,11 @@ class _Callbacks implements UsbSerialFlutterApi {
 
   @override
   void onPortClosed(int portId, String? errorCode, String? errorMessage) =>
-      _owner._ports[portId]?._markClosed(errorCode == null
-          ? null
-          : SerialException.fromCode(errorCode, errorMessage));
+      _owner._ports[portId]?._markClosed(
+        errorCode == null
+            ? null
+            : SerialException.fromCode(errorCode, errorMessage),
+      );
 
   @override
   void onDeviceAttached(NativeUsbDevice device) =>

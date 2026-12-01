@@ -16,8 +16,11 @@ PlatformException _createConnectionError(String channelName) {
   );
 }
 
-List<Object?> wrapResponse(
-    {Object? result, PlatformException? error, bool empty = false}) {
+List<Object?> wrapResponse({
+  Object? result,
+  PlatformException? error,
+  bool empty = false,
+}) {
   if (empty) {
     return <Object?>[];
   }
@@ -30,50 +33,29 @@ List<Object?> wrapResponse(
 bool _deepEquals(Object? a, Object? b) {
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+        a.indexed.every(
+          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
+        );
   }
   if (a is Map && b is Map) {
     return a.length == b.length &&
-        a.entries.every((MapEntry<Object?, Object?> entry) =>
-            (b as Map<Object?, Object?>).containsKey(entry.key) &&
-            _deepEquals(entry.value, b[entry.key]));
+        a.entries.every(
+          (MapEntry<Object?, Object?> entry) =>
+              (b as Map<Object?, Object?>).containsKey(entry.key) &&
+              _deepEquals(entry.value, b[entry.key]),
+        );
   }
   return a == b;
 }
 
 /// Driver families of usb-serial-for-android.
-enum NativeDriver {
-  cdcAcm,
-  ftdi,
-  cp21xx,
-  ch34x,
-  prolific,
-  gsmModem,
-  chromeCcd,
-}
+enum NativeDriver { cdcAcm, ftdi, cp21xx, ch34x, prolific, gsmModem, chromeCcd }
 
-enum NativeParity {
-  none,
-  odd,
-  even,
-  mark,
-  space,
-}
+enum NativeParity { none, odd, even, mark, space }
 
-enum NativeStopBits {
-  one,
-  onePointFive,
-  two,
-}
+enum NativeStopBits { one, onePointFive, two }
 
-enum NativeFlowControl {
-  none,
-  rtsCts,
-  dtrDsr,
-  xonXoff,
-  xonXoffInline,
-}
+enum NativeFlowControl { none, rtsCts, dtrDsr, xonXoff, xonXoffInline }
 
 /// A device on the USB bus, serial or not.
 class NativeUsbDevice {
@@ -256,12 +238,7 @@ class NativeOpenRequest {
   NativePortConfig config;
 
   List<Object?> _toList() {
-    return <Object?>[
-      deviceName,
-      portIndex,
-      driver,
-      config,
-    ];
+    return <Object?>[deviceName, portIndex, driver, config];
   }
 
   Object encode() {
@@ -319,14 +296,7 @@ class NativeControlLines {
   bool? ri;
 
   List<Object?> _toList() {
-    return <Object?>[
-      rts,
-      cts,
-      dtr,
-      dsr,
-      cd,
-      ri,
-    ];
+    return <Object?>[rts, cts, dtr, dsr, cd, ri];
   }
 
   Object encode() {
@@ -435,9 +405,10 @@ class UsbSerialHostApi {
   /// Constructor for [UsbSerialHostApi].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  UsbSerialHostApi(
-      {BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
-      : pigeonVar_binaryMessenger = binaryMessenger,
+  UsbSerialHostApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  })  : pigeonVar_binaryMessenger = binaryMessenger,
         pigeonVar_messageChannelSuffix =
             messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
   final BinaryMessenger? pigeonVar_binaryMessenger;
@@ -513,8 +484,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[deviceName]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[deviceName],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -545,8 +517,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[deviceName]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[deviceName],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -603,8 +576,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[request]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[request],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -635,8 +609,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId, data, timeoutMs]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId, data, timeoutMs],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -661,8 +636,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId, config]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId, config],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -687,8 +663,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId, value]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId, value],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -713,8 +690,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId, value]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId, value],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -739,8 +717,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -770,8 +749,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId, value]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId, value],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -796,8 +776,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId, output, input]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId, output, input],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -823,8 +804,9 @@ class UsbSerialHostApi {
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture =
-        pigeonVar_channel.send(<Object?>[portId]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[portId],
+    );
     final List<Object?>? pigeonVar_replyList =
         await pigeonVar_sendFuture as List<Object?>?;
     if (pigeonVar_replyList == null) {
@@ -861,25 +843,31 @@ abstract class UsbSerialFlutterApi {
     messageChannelSuffix =
         messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
-      final BasicMessageChannel<
-          Object?> pigeonVar_channel = BasicMessageChannel<
-              Object?>(
-          'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData$messageChannelSuffix',
-          pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?> pigeonVar_channel =
+          BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final int? arg_portId = (args[0] as int?);
-          assert(arg_portId != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData was null, expected non-null int.');
+          assert(
+            arg_portId != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData was null, expected non-null int.',
+          );
           final Uint8List? arg_data = (args[1] as Uint8List?);
-          assert(arg_data != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData was null, expected non-null Uint8List.');
+          assert(
+            arg_data != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onData was null, expected non-null Uint8List.',
+          );
           try {
             api.onData(arg_portId!, arg_data!);
             return wrapResponse(empty: true);
@@ -887,28 +875,33 @@ abstract class UsbSerialFlutterApi {
             return wrapResponse(error: e);
           } catch (e) {
             return wrapResponse(
-                error: PlatformException(code: 'error', message: e.toString()));
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<
-          Object?> pigeonVar_channel = BasicMessageChannel<
-              Object?>(
-          'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onPortClosed$messageChannelSuffix',
-          pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?> pigeonVar_channel =
+          BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onPortClosed$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onPortClosed was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onPortClosed was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final int? arg_portId = (args[0] as int?);
-          assert(arg_portId != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onPortClosed was null, expected non-null int.');
+          assert(
+            arg_portId != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onPortClosed was null, expected non-null int.',
+          );
           final String? arg_errorCode = (args[1] as String?);
           final String? arg_errorMessage = (args[2] as String?);
           try {
@@ -918,28 +911,33 @@ abstract class UsbSerialFlutterApi {
             return wrapResponse(error: e);
           } catch (e) {
             return wrapResponse(
-                error: PlatformException(code: 'error', message: e.toString()));
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<
-          Object?> pigeonVar_channel = BasicMessageChannel<
-              Object?>(
-          'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceAttached$messageChannelSuffix',
-          pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?> pigeonVar_channel =
+          BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceAttached$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceAttached was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceAttached was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final NativeUsbDevice? arg_device = (args[0] as NativeUsbDevice?);
-          assert(arg_device != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceAttached was null, expected non-null NativeUsbDevice.');
+          assert(
+            arg_device != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceAttached was null, expected non-null NativeUsbDevice.',
+          );
           try {
             api.onDeviceAttached(arg_device!);
             return wrapResponse(empty: true);
@@ -947,28 +945,33 @@ abstract class UsbSerialFlutterApi {
             return wrapResponse(error: e);
           } catch (e) {
             return wrapResponse(
-                error: PlatformException(code: 'error', message: e.toString()));
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
-      final BasicMessageChannel<
-          Object?> pigeonVar_channel = BasicMessageChannel<
-              Object?>(
-          'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceDetached$messageChannelSuffix',
-          pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+      final BasicMessageChannel<Object?> pigeonVar_channel =
+          BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceDetached$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
         pigeonVar_channel.setMessageHandler((Object? message) async {
-          assert(message != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceDetached was null.');
+          assert(
+            message != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceDetached was null.',
+          );
           final List<Object?> args = (message as List<Object?>?)!;
           final NativeUsbDevice? arg_device = (args[0] as NativeUsbDevice?);
-          assert(arg_device != null,
-              'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceDetached was null, expected non-null NativeUsbDevice.');
+          assert(
+            arg_device != null,
+            'Argument for dev.flutter.pigeon.usb_serial_next.UsbSerialFlutterApi.onDeviceDetached was null, expected non-null NativeUsbDevice.',
+          );
           try {
             api.onDeviceDetached(arg_device!);
             return wrapResponse(empty: true);
@@ -976,7 +979,8 @@ abstract class UsbSerialFlutterApi {
             return wrapResponse(error: e);
           } catch (e) {
             return wrapResponse(
-                error: PlatformException(code: 'error', message: e.toString()));
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }

@@ -1,3 +1,14 @@
+## 0.2.2
+
+* Fix: `UsbSerialPort.write` with a `timeout` shorter than a millisecond
+  waited forever, because the platform takes whole milliseconds and 0 means
+  no limit. Such a timeout now counts as one millisecond, and any other
+  timeout is rounded up instead of down.
+* Fix: a negative write `timeout` also waited forever; it now fails with
+  `SerialError.invalidArgument`.
+* More tests for `SerialConfig` (ranges, `toString`, `copyWith`) and
+  `UsbDevice` (ids, equality across a replug).
+
 ## 0.2.1
 
 * Fix: release builds of apps on Flutter 3.50 (AGP 9.3) failed in the

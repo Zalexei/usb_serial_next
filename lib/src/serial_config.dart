@@ -111,12 +111,16 @@ class SerialConfig {
   /// is out of range.
   void validate() {
     if (baudRate <= 0 || baudRate > 0x7fffffff) {
-      throw SerialException(SerialError.invalidArgument,
-          'Baud rate must be positive, got $baudRate');
+      throw SerialException(
+        SerialError.invalidArgument,
+        'Baud rate must be positive, got $baudRate',
+      );
     }
     if (dataBits < 5 || dataBits > 8) {
-      throw SerialException(SerialError.invalidArgument,
-          'Data bits must be 5 to 8, got $dataBits');
+      throw SerialException(
+        SerialError.invalidArgument,
+        'Data bits must be 5 to 8, got $dataBits',
+      );
     }
   }
 

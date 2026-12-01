@@ -101,7 +101,9 @@ class FakeHostApi extends UsbSerialHostApi {
     _checkOpen(portId);
     if (config.flowControl != NativeFlowControl.none) {
       throw PlatformException(
-          code: 'unsupported_operation', message: 'no flow control');
+        code: 'unsupported_operation',
+        message: 'no flow control',
+      );
     }
     openPorts[portId]!.config = config;
   }
